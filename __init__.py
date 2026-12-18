@@ -32,11 +32,12 @@ BASE_URL = "https://api.scrokroad.com/v1"
 EFFORT_LADDER = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
 # Models offered in the picker: id -> (context window in tokens, accepts image input, effort levels).
-# From https://scrokroad.com/models/<id> on 2026-12-18 ("off" there is "none" here). Order sets the picker
+# From https://scrokroad.com/models/<id> on 2026-12-18 ("off" there is "none" here), minus any level the
+# API rejected in a live test on 2026-12-18 (qwen4-35b-uncensored: "medium"). Order sets the picker
 # order. Images go as base64 data URLs, which is how Hermes sends local images.
 MODELS: dict[str, tuple[int, bool, tuple[str, ...]]] = {
     "minimax-m3.1-flash": (1_048_576, True, ("low", "high", "max")),
-    "qwen4-35b-uncensored": (1_048_576, True, ("none", "low", "medium", "high", "xhigh", "max")),
+    "qwen4-35b-uncensored": (1_048_576, True, ("none", "low", "high", "xhigh", "max")),
     "deepseek-v4.1-flash-1214": (1_048_576, True, ("low", "medium", "high", "xhigh", "max")),
     "deepseek-v4.1-flash": (1_048_576, True, ("none", "low", "high", "max")),
     "deepseek-v4.1-flash-uncensored": (1_048_576, True, ("none", "low", "medium", "high", "xhigh", "max")),

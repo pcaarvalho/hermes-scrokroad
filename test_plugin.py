@@ -26,6 +26,15 @@ class ReasoningTest(unittest.TestCase):
         self.assertEqual(self.effort("kimi-k3.1-pro", effort="ultra"), "max")
         self.assertEqual(self.effort("kimi-k3.1-pro", effort="minimal"), "low")  # weakest when none weaker
 
+    def test_rejected_level_never_sent(self):
+        # The API rejects "medium" on qwen4-35b-uncensored (live test 2026-12-18); Hermes' default is "medium".
+        self.assertNotIn("medium", plugin.reasoning_levels("qwen4-35b-uncensored"))
+        self.assertEqual(self.effort("qwen4-35b-uncensored", effort="medium"), "low")
+        for model in plugin.MODELS:
+            for level in plugin.EFFORT_LADDER:
+                sent = self.effort(model, effort=level)
+                self.assertIn(sent, plugin.reasoning_levels(model))
+
     def test_unknown_level_never_sent(self):
         self.assertIsNone(self.effort("kimi-k3.1-pro", effort="turbo"))
 
