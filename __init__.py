@@ -1,7 +1,7 @@
 """Scrokroad as a Hermes model provider: pick Scrokroad in ``hermes model`` or pass ``--provider scrokroad``.
 
 Scrokroad (https://scrokroad.com) serves open-weight models, including uncensored variants, behind one
-OpenAI-compatible API at https://api.scrokroad.com/v1, on prepaid USD credits with a spend limit on every key.
+OpenAI-compatible API at https://api.scrokroad.com/v1, on prepaid USD credits with optional per-key spend limits.
 What this plugin adds over pointing a custom endpoint there:
 
 * The picker offers the chat models below, all of which take tools. A model is added here in a reviewed

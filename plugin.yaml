@@ -6,6 +6,6 @@ author: Scrokroad
 requires_hermes: ">=0.22.5"
 requires_env:
   - name: SCROKROAD_API_KEY
-    description: Scrokroad API key (create one in the Scrokroad console, with a spend limit)
+    description: Scrokroad API key (create one in the Scrokroad console; a per-key spend limit is optional)
     url: https://scrokroad.com/signup?utm_source=hermes&utm_medium=plugin&utm_campaign=distribution-1217
     secret: true

@@ -2,7 +2,7 @@
 
 [Scrokroad](https://scrokroad.com/?utm_source=github-hermes&utm_medium=repo&utm_campaign=distribution-1217&utm_content=readme) as a native model provider for [Hermes Agent](https://github.com/NousResearch/hermes-agent).
 
-Scrokroad serves open-weight models, including uncensored variants, behind one OpenAI-compatible API at `https://api.scrokroad.com/v1`. It runs on prepaid USD credits, with a spend limit on every key.
+Scrokroad serves open-weight models, including uncensored variants, behind one OpenAI-compatible API at `https://api.scrokroad.com/v1`. It runs on prepaid USD credits, with optional per-key spend limits.
 
 ```bash
 hermes plugins install scrokroad-provider     # or: hermes plugins install pcaarvalho/hermes-scrokroad
@@ -31,7 +31,7 @@ Prices are per token on prepaid credits; see the [pricing page](https://scrokroa
 
 | Variable | |
 |---|---|
-| `SCROKROAD_API_KEY` | Required. Set a spend limit on the key in the console. |
+| `SCROKROAD_API_KEY` | Required. You can set an optional spend limit on the key in the console. |
 | `SCROKROAD_BASE_URL` | Optional. Defaults to `https://api.scrokroad.com/v1`. |
 
 Put them in `~/.hermes/.env`.
