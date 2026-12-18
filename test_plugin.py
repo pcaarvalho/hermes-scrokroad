@@ -1,0 +1,48 @@
+"""Offline tests: run with a Hermes checkout on PYTHONPATH (python3 -m unittest test_plugin)."""
+import importlib.util
+import pathlib
+import unittest
+
+spec = importlib.util.spec_from_file_location("scrokroad_plugin", pathlib.Path(__file__).with_name("__init__.py"))
+plugin = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(plugin)
+
+
+class ReasoningTest(unittest.TestCase):
+    def effort(self, model, **cfg):
+        return plugin.reasoning_effort_for(model, cfg)
+
+    def test_unset_sends_nothing(self):
+        self.assertIsNone(plugin.reasoning_effort_for("qwen4-35b-uncensored", None))
+        self.assertIsNone(self.effort("qwen4-35b-uncensored"))
+
+    def test_off(self):
+        self.assertEqual(self.effort("qwen4-35b-uncensored", enabled=False), "none")
+        self.assertEqual(self.effort("minimax-m3.1-flash", enabled=False), "low")  # cannot turn thinking off
+
+    def test_clamp_to_nearest_weaker(self):
+        self.assertEqual(self.effort("kimi-k3.1-pro", effort="medium"), "low")
+        self.assertEqual(self.effort("kimi-k3.1-pro", effort="xhigh"), "high")
+        self.assertEqual(self.effort("kimi-k3.1-pro", effort="ultra"), "max")
+        self.assertEqual(self.effort("kimi-k3.1-pro", effort="minimal"), "low")  # weakest when none weaker
+
+    def test_unknown_level_never_sent(self):
+        self.assertIsNone(self.effort("kimi-k3.1-pro", effort="turbo"))
+
+    def test_unlisted_model_passthrough(self):
+        self.assertEqual(self.effort("some-new-model", effort="high"), "high")
+
+    def test_profile(self):
+        p = plugin.scrokroad
+        self.assertEqual(p.base_url, "https://api.scrokroad.com/v1")
+        self.assertEqual(p.get_model_context_length("glm-5.3-uncensored"), 1_048_576)
+        self.assertFalse(p.model_capabilities["glm-5.3-uncensored"]["supports_vision"])
+        self.assertTrue(p.model_capabilities["qwen4-35b-uncensored"]["supports_vision"])
+        self.assertEqual(p.supported_reasoning_efforts("minimax-m3.1-flash"), ("low", "high", "max"))
+        _, body = p.build_api_kwargs_extras(model="qwen4-35b-uncensored", reasoning_config={"effort": "none"})
+        self.assertEqual(body, {"reasoning_effort": "none"})
+        self.assertNotIn("waypoint-1.0", plugin.MODELS)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,11 @@
+name: scrokroad-provider
+kind: model-provider
+version: 1.0.0
+description: Scrokroad - open-weight models, including uncensored variants, through one OpenAI-compatible API on prepaid credits
+author: Scrokroad
+requires_hermes: ">=0.22.5"
+requires_env:
+  - name: SCROKROAD_API_KEY
+    description: Scrokroad API key (create one in the Scrokroad console, with a spend limit)
+    url: https://scrokroad.com/signup?utm_source=hermes&utm_medium=plugin&utm_campaign=distribution-1217
+    secret: true
