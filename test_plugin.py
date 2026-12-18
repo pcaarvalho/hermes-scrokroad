@@ -55,3 +55,14 @@ class ReasoningTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeadersTest(unittest.TestCase):
+    def test_identifies_the_plugin(self):
+        headers = plugin.scrokroad.default_headers
+        self.assertEqual(headers["User-Agent"], f"scrokroad-hermes/{plugin.PLUGIN_VERSION}")
+        self.assertEqual(headers["X-Title"], "Hermes Agent")
+
+    def test_version_matches_plugin_yaml(self):
+        manifest = pathlib.Path(__file__).with_name("plugin.yaml").read_text()
+        self.assertIn(f"version: {plugin.PLUGIN_VERSION}", manifest)

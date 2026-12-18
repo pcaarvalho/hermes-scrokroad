@@ -1,6 +1,6 @@
 name: scrokroad-provider
 kind: model-provider
-version: 1.0.1
+version: 1.0.2
 description: Scrokroad - open-weight models, including uncensored variants, through one OpenAI-compatible API on prepaid credits
 author: Scrokroad
 requires_hermes: ">=0.22.5"

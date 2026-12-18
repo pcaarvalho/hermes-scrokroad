@@ -27,6 +27,11 @@ from providers.base import ProviderProfile
 API_KEY_ENV = "SCROKROAD_API_KEY"
 BASE_URL_ENV = "SCROKROAD_BASE_URL"
 BASE_URL = "https://api.scrokroad.com/v1"
+PLUGIN_VERSION = "1.0.2"  # keep in step with plugin.yaml
+
+# Identifies this plugin's traffic so Scrokroad can count calls per integration (a label, not tracking): the
+# User-Agent names the plugin and its release, and X-Title is the attribution header Hermes' own providers use.
+DEFAULT_HEADERS = {"User-Agent": f"scrokroad-hermes/{PLUGIN_VERSION}", "X-Title": "Hermes Agent"}
 
 # Hermes' reasoning-effort levels, weakest first.
 EFFORT_LADDER = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
@@ -123,6 +128,7 @@ scrokroad = ScrokroadProfile(
     hostname="api.scrokroad.com",
     auth_type="api_key",
     api_mode="chat_completions",
+    default_headers=dict(DEFAULT_HEADERS),
     default_aux_model="minimax-m3.1-flash",
     fallback_models=tuple(MODELS),
     model_capabilities={
