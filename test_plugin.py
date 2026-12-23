@@ -53,8 +53,12 @@ class ReasoningTest(unittest.TestCase):
         self.assertNotIn("waypoint-1.0", plugin.MODELS)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class OutputLimitTest(unittest.TestCase):
+    def test_auxiliary_output_limit_is_sent(self):
+        # Without it, the title request sent next to the first message has no limit and can hold a small balance.
+        if not hasattr(plugin.scrokroad, "forwards_max_tokens"):
+            self.skipTest("this Hermes has no forwards_max_tokens")
+        self.assertTrue(plugin.scrokroad.forwards_max_tokens)
 
 
 class HeadersTest(unittest.TestCase):
@@ -66,3 +70,7 @@ class HeadersTest(unittest.TestCase):
     def test_version_matches_plugin_yaml(self):
         manifest = pathlib.Path(__file__).with_name("plugin.yaml").read_text()
         self.assertIn(f"version: {plugin.PLUGIN_VERSION}", manifest)
+
+
+if __name__ == "__main__":
+    unittest.main()

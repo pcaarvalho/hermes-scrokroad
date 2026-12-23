@@ -27,7 +27,7 @@ from providers.base import ProviderProfile
 API_KEY_ENV = "SCROKROAD_API_KEY"
 BASE_URL_ENV = "SCROKROAD_BASE_URL"
 BASE_URL = "https://api.scrokroad.com/v1"
-PLUGIN_VERSION = "1.0.2"  # keep in step with plugin.yaml
+PLUGIN_VERSION = "1.0.3"  # keep in step with plugin.yaml
 
 # Identifies this plugin's traffic so Scrokroad can count calls per integration (a label, not tracking): the
 # User-Agent names the plugin and its release, and X-Title is the attribution header Hermes' own providers use.
@@ -145,5 +145,11 @@ scrokroad = ScrokroadProfile(
 # The per-model effort step of `hermes model` (newer Hermes; the field is absent from 0.22.x).
 if "setup_reasoning_efforts" in {f.name for f in dataclasses.fields(ProviderProfile)}:
     scrokroad.setup_reasoning_efforts = reasoning_levels
+
+# Hermes asks for a session title next to the first message and limits it to a few hundred tokens, but sends that
+# limit only when the provider opts in. Scrokroad holds the maximum cost of a request while it runs, so a title without
+# a limit could hold a small balance and the message got a 402. (Newer Hermes; the field is absent from 0.22.x.)
+if "forwards_max_tokens" in {f.name for f in dataclasses.fields(ProviderProfile)}:
+    scrokroad.forwards_max_tokens = True
 
 register_provider(scrokroad)
