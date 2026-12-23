@@ -11,7 +11,9 @@ echo 'SCROKROAD_API_KEY=<your key>' >> ~/.hermes/.env
 hermes --provider scrokroad -m qwen4-35b-uncensored
 ```
 
-Create the key at https://scrokroad.com/signup?utm_source=github-hermes&utm_medium=repo&utm_campaign=distribution-1217&utm_content=readme. Or run `hermes model` and pick **Scrokroad**.
+Create the key at https://scrokroad.com/signup?utm_source=github-hermes&utm_medium=repo&utm_campaign=distribution-1217&utm_content=readme. A new account starts at $0, and a call without credit returns `402`: add credits, from $5, under **Billing** in the console. An account that has never paid can claim one small trial credit in the playground while it is available. No card needed.
+
+Or run `hermes model` and pick **Scrokroad**.
 
 ## What you get
 
