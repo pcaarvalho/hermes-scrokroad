@@ -40,7 +40,8 @@ Put them in `~/.hermes/.env`.
 
 **What the plugin does:**
 - It registers one model provider at import and nothing else: no tools, hooks, middleware, commands, background work or file access.
-- It opens no connections itself. No attribution headers and no telemetry.
+- It opens no connections itself and sends no telemetry.
+- Requests carry two fixed headers: `User-Agent: scrokroad-hermes/<version>` and `X-Title: Hermes Agent`. They name the plugin, not you, so Scrokroad can count calls per integration.
 
 **What Hermes sends, and where:**
 - Hermes sends chat requests (prompts, tool schemas and results, attached images) and the model-list request to `https://api.scrokroad.com/v1` (or `SCROKROAD_BASE_URL`), through its own client.
