@@ -54,6 +54,7 @@ Put them in `~/.hermes/.env`.
 
 ## Known issues
 
+- `glm-5.4-uncensored` was added in 1.0.4 from its API metadata. A live Hermes session with it has not been tested yet.
 - The picker list is fixed per release.
 - Images must reach the API as base64 data URLs, which is how Hermes sends local images. Remote image URLs are rejected.
 
