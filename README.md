@@ -19,7 +19,7 @@ Or run `hermes model` and pick **Scrokroad**.
 
 | | |
 |---|---|
-| **Model picker** | `minimax-m3.1-flash`, `qwen4-35b-uncensored`, `deepseek-v4.1-flash-1214`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-uncensored`, `deepseek-v4.1-flash-uncensored-turbo`, `glm-5.3-flash-uncensored`, `glm-5.3-uncensored`, `kimi-k3.1-pro`, `kimi-k3.1-pro-turbo`, `kimi-k3.1-pro-uncensored`. All are tool-calling. Any other callable id from the [models page](https://scrokroad.com/models?utm_source=github-hermes&utm_medium=repo&utm_campaign=distribution-1217&utm_content=readme) also works with `-m`. |
+| **Model picker** | `minimax-m3.1-flash`, `qwen4-35b-uncensored`, `deepseek-v4.1-flash-1214`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-uncensored`, `deepseek-v4.1-flash-uncensored-turbo`, `glm-5.3-flash-uncensored`, `glm-5.3-uncensored`, `glm-5.4-uncensored`, `kimi-k3.1-pro`, `kimi-k3.1-pro-turbo`, `kimi-k3.1-pro-uncensored`. All are tool-calling. Any other callable id from the [models page](https://scrokroad.com/models?utm_source=github-hermes&utm_medium=repo&utm_campaign=distribution-1217&utm_content=readme) also works with `-m`. |
 | **Model metadata** | Context window (1,048,576 tokens), tool support, reasoning and image input are declared per model. |
 | **Reasoning** | `/reasoning` and `agent.reasoning_effort` go out as the top-level `reasoning_effort`, clamped to the levels each model lists. Unset sends nothing and the model's default applies. |
 

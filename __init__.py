@@ -27,7 +27,7 @@ from providers.base import ProviderProfile
 API_KEY_ENV = "SCROKROAD_API_KEY"
 BASE_URL_ENV = "SCROKROAD_BASE_URL"
 BASE_URL = "https://api.scrokroad.com/v1"
-PLUGIN_VERSION = "1.0.3"  # keep in step with plugin.yaml
+PLUGIN_VERSION = "1.0.4"  # keep in step with plugin.yaml
 
 # Identifies this plugin's traffic so Scrokroad can count calls per integration (a label, not tracking): the
 # User-Agent names the plugin and its release, and X-Title is the attribution header Hermes' own providers use.
@@ -49,6 +49,7 @@ MODELS: dict[str, tuple[int, bool, tuple[str, ...]]] = {
     "deepseek-v4.1-flash-uncensored-turbo": (1_048_576, True, ("none", "low", "high", "max")),
     "glm-5.3-flash-uncensored": (1_048_576, True, ("low", "medium", "high", "xhigh", "max")),
     "glm-5.3-uncensored": (1_048_576, False, ("low", "medium", "high", "xhigh", "max")),
+    "glm-5.4-uncensored": (1_048_576, True, ("low", "high", "max")),  # added 2026-12-23
     "kimi-k3.1-pro": (1_048_576, True, ("low", "high", "max")),
     "kimi-k3.1-pro-turbo": (1_048_576, True, ("low", "high", "max")),
     "kimi-k3.1-pro-uncensored": (1_048_576, True, ("low", "high", "max")),

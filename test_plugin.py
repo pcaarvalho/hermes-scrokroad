@@ -47,6 +47,8 @@ class ReasoningTest(unittest.TestCase):
         self.assertEqual(p.get_model_context_length("glm-5.3-uncensored"), 1_048_576)
         self.assertFalse(p.model_capabilities["glm-5.3-uncensored"]["supports_vision"])
         self.assertTrue(p.model_capabilities["qwen4-35b-uncensored"]["supports_vision"])
+        self.assertTrue(p.model_capabilities["glm-5.4-uncensored"]["supports_vision"])
+        self.assertEqual(p.supported_reasoning_efforts("glm-5.4-uncensored"), ("low", "high", "max"))
         self.assertEqual(p.supported_reasoning_efforts("minimax-m3.1-flash"), ("low", "high", "max"))
         _, body = p.build_api_kwargs_extras(model="qwen4-35b-uncensored", reasoning_config={"effort": "none"})
         self.assertEqual(body, {"reasoning_effort": "none"})
