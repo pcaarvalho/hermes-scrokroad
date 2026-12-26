@@ -18,6 +18,7 @@ class ReasoningTest(unittest.TestCase):
 
     def test_off(self):
         self.assertEqual(self.effort("qwen4-35b-uncensored", enabled=False), "none")
+        self.assertEqual(self.effort("deepseek-v4.1-flash-1214", enabled=False), "none")
         self.assertEqual(self.effort("minimax-m3.1-flash", enabled=False), "low")  # cannot turn thinking off
 
     def test_clamp_to_nearest_weaker(self):

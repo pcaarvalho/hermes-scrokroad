@@ -27,7 +27,7 @@ from providers.base import ProviderProfile
 API_KEY_ENV = "SCROKROAD_API_KEY"
 BASE_URL_ENV = "SCROKROAD_BASE_URL"
 BASE_URL = "https://api.scrokroad.com/v1"
-PLUGIN_VERSION = "1.0.4"  # keep in step with plugin.yaml
+PLUGIN_VERSION = "1.0.5"  # keep in step with plugin.yaml
 
 # Identifies this plugin's traffic so Scrokroad can count calls per integration (a label, not tracking): the
 # User-Agent names the plugin and its release, and X-Title is the attribution header Hermes' own providers use.
@@ -38,12 +38,13 @@ EFFORT_LADDER = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ul
 
 # Models offered in the picker: id -> (context window in tokens, accepts image input, effort levels).
 # From https://scrokroad.com/models/<id> on 2026-12-18 ("off" there is "none" here), minus any level the
-# API rejected in a live test on 2026-12-18 (qwen4-35b-uncensored: "medium"). Order sets the picker
+# API rejected in a live test on 2026-12-18 (qwen4-35b-uncensored: "medium"), plus "none" on
+# deepseek-v4.1-flash-1214 (it turned reasoning off in a live test on 2026-12-26). Order sets the picker
 # order. Images go as base64 data URLs, which is how Hermes sends local images.
 MODELS: dict[str, tuple[int, bool, tuple[str, ...]]] = {
     "minimax-m3.1-flash": (1_048_576, True, ("low", "high", "max")),
     "qwen4-35b-uncensored": (1_048_576, True, ("none", "low", "high", "xhigh", "max")),
-    "deepseek-v4.1-flash-1214": (1_048_576, True, ("low", "medium", "high", "xhigh", "max")),
+    "deepseek-v4.1-flash-1214": (1_048_576, True, ("none", "low", "medium", "high", "xhigh", "max")),
     "deepseek-v4.1-flash": (1_048_576, True, ("none", "low", "high", "max")),
     "deepseek-v4.1-flash-uncensored": (1_048_576, True, ("none", "low", "medium", "high", "xhigh", "max")),
     "deepseek-v4.1-flash-uncensored-turbo": (1_048_576, True, ("none", "low", "high", "max")),
