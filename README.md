@@ -27,7 +27,7 @@ The auxiliary model (compression, summaries) defaults to `minimax-m3.1-flash`.
 
 Prices are per token on prepaid credits; see the [pricing page](https://scrokroad.com/pricing?utm_source=github-hermes&utm_medium=repo&utm_campaign=distribution-1217&utm_content=readme). The cost Hermes shows is its own estimate. The amount actually charged for each request is in your Scrokroad console.
 
-"Uncensored" means refusal behaviour removed from the weights; otherwise the same model. Use of every model is governed by the [Acceptable Use Policy](https://scrokroad.com/acceptable-use).
+"Uncensored" means refusal behaviour removed from the weights; results can differ from the original model. Use of every model is governed by the [Acceptable Use Policy](https://scrokroad.com/acceptable-use).
 
 ## Configuration
 
